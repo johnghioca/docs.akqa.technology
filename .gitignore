@@ -21,3 +21,10 @@ yarn-error.log*
 
 # Env files
 .env*
+
+# Ignore fetched docs
+docs/
+!docs/studio-tech-handbook
+!docs/tutorial-basics
+!docs/tutorial-extras
+!docs/intro.md
