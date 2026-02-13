@@ -4,7 +4,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
 import { OUTPUT_BASE_DIR, type RepoConfig } from '../reposToFetch';
-import { GITHUB_TOKEN, GITHUB_OWNER } from './config';
+import { GITHUB_TOKEN, GITHUB_OWNER, SHELL } from './config';
 import { sanitizeError } from './sanitizeError';
 import { copyMarkdownFiles } from './copyMarkdownFiles';
 
@@ -28,12 +28,14 @@ export async function fetchRepo(repo: RepoConfig): Promise<void> {
     // Clone with sparse checkout (downloads only metadata, no files yet)
     await execAsync(
       `git clone --filter=blob:none --sparse --depth 1 ` +
-      `https://${GITHUB_TOKEN}@github.com/${GITHUB_OWNER}/${name}.git "${repoDir}"`
+      `https://${GITHUB_TOKEN}@github.com/${GITHUB_OWNER}/${name}.git "${repoDir}"`,
+      { shell: SHELL }
     );
 
     // Set sparse checkout to only fetch the inputPath folder
     await execAsync(`git sparse-checkout set "${inputPath}"`, {
       cwd: repoDir,
+      shell: SHELL,
     });
 
     // Determine source path ('/*' means root)
