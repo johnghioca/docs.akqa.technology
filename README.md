@@ -179,6 +179,7 @@ This approach is bandwidth-efficient since you only download the files you actua
 - Extension-only filtering — Only filters by .md/.mdx; doesn't exclude specific files (e.g., CHANGELOG.md)
 - No content transformation — Files copied as-is; relative links or image paths may break in Docusaurus context
 - Potential overwrites — If two repos have conflicting outputFolder values, files could overwrite
+- Fetched docs are gitignored — These docs are tracked in dedicated repos, so it's redundant to track changes again
 
 ### Security & Error Handling
 
@@ -196,7 +197,7 @@ This approach is bandwidth-efficient since you only download the files you actua
 
 This plugin can be configured to fetch remote Markdown content, though managing frequent updates can require triggering full rebuilds.
 
-In our case we would have to use this plugin multiple times (for each repo). We can assign a unique `id` to plugins in Docusaurus, which is required for using the same plugin multiple times (multi-instance). By adding an id property to the plugin configuration in docusaurus.config.js, you can differentiate instances, such as having multiple blogs or documentation sections. 
+In our case, we would have to use this plugin multiple times (for each repo). We can assign a unique `id` to plugins in Docusaurus, which is required for using the same plugin multiple times (multi-instance). By adding an id property to the plugin configuration in docusaurus.config.js, you can differentiate instances, such as having multiple blogs or documentation sections. 
 
 ```js
 module.exports = {
