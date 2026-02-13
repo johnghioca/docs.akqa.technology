@@ -6,7 +6,7 @@
     "fetch-docs": "tsx fetchDocs.ts",
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "fetch-docs && docusaurus build",
+    "build": "npm run fetch-docs && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
