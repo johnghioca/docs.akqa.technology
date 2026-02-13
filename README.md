@@ -94,7 +94,10 @@ This is also run automatically before `npm run build`.
 2. Create a `_category_.json` file inside the folder you created (optional but helps render the text nicely)
 
 Example:
-```json title="docs/studio-tech-handbook/_category_.json"
+
+**docs/studio-tech-handbook/_category_.json**
+
+```json
 {
   "label": "Studio Tech Handbook",
   "position": 4
@@ -109,12 +112,15 @@ The value for `label` controls the copy that renders in the sidebar and the `pos
 2. You have the option of controlling the sidebar position at the top of the markdown file you created with `sidebar_position`
 
 Example:
-```markdown title="docs/studio-tech-handbook/welcome.md"
+
+**docs/studio-tech-handbook/welcome.md**
+
+```markdown
 ---
 sidebar_position: 1
 ---
 
-# Welcome
+Lorem ipsum dolor sit amet
 ...
 ```
 
@@ -219,3 +225,70 @@ Pros of Git Submodules: Version Pinning, Separation of Concerns, Code Reusabilit
 Cons of Git Submodules: Workflow Complexity, Potential for User Error (Forgetting a crucial step can lead to confusing issues), Difficult Merging, Tool Support, Manual Updates.
 
 The reason we didn't go with this strategy is because it came with too many cons.
+
+## Triggering Rebuilds
+
+There are several strategies to trigger rebuilds when source repositories change:
+
+### Option 1: Scheduled Builds (Simplest)
+
+Run the build on a schedule (e.g., weekly):
+
+```yaml
+# .github/workflows/build.yml
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Weekly on Monday at 6 AM UTC
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install
+      - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.DOCS_PAT }}
+          GITHUB_OWNER: AKQA-group
+```
+
+### Option 2: Repository Dispatch (Real-time)
+
+Source repos trigger the docs build via GitHub API.
+
+**In the docs repo** (`.github/workflows/build.yml`):
+
+```yaml
+on:
+  repository_dispatch:
+    types: [docs-updated]
+```
+
+**In each source repo** (`.github/workflows/notify-docs.yml`):
+
+```yaml
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - '*.md'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -X POST \
+            -H "Authorization: token ${{ secrets.DOCS_REPO_PAT }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/AKQA-group/docs-repo/dispatches \
+            -d '{"event_type":"docs-updated","client_payload":{"repo":"${{ github.repository }}"}}'
+```
+
+### Option 3: Webhook (External Service)
+
+Use a service like Netlify or Vercel that supports build hooks, then add the hook URL to source repos.
+
+**Recommendation:** Start with Option 1 (scheduled builds) — it's simple and catches all changes. Add Option 2 (repository dispatch) later if you need real-time updates.
