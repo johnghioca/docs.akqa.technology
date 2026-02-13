@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
-import { REPOS_TO_FETCH, type RepoConfig } from './reposToFetch';
+import { REPOS_TO_FETCH, OUTPUT_BASE_DIR, type RepoConfig } from './reposToFetch';
 import 'dotenv/config';
 
 const execAsync = promisify(exec);
@@ -22,7 +22,8 @@ if (!GITHUB_OWNER) {
 }
 
 async function fetchRepo(repo: RepoConfig): Promise<void> {
-  const { name, inputPath, outputPath } = repo;
+  const { name, inputPath, outputFolder } = repo;
+  const outputPath = path.join(OUTPUT_BASE_DIR, outputFolder);
 
   console.log(`Fetching ${GITHUB_OWNER}/${name}...`);
 
@@ -99,5 +100,4 @@ async function main(): Promise<void> {
   console.log('\nDone!');
 }
 
-const result = await main();
-console.log(result);
+main(); // NOSONAR
