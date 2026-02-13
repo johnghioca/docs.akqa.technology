@@ -182,7 +182,6 @@ This approach is bandwidth-efficient since you only download the files you actua
 
 ### Security & Error Handling
 
-- Token in git URL — Could leak in error messages or logs
 - No retry logic — Failed repos are skipped, but no automatic retry
 - Silent partial failures — Script continues if one repo fails; you must check logs
 
