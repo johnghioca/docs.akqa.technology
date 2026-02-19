@@ -63,12 +63,12 @@ export const REPOS_TO_FETCH: RepoConfig[] = [
   {
     name: 'my-repo-name',        // Repository name (not the full URL)
     inputPath: 'docs',           // Folder to fetch from (see options below)
-    outputFolder: 'my-repo',     // Folder name inside docs/
+    outputPath: 'my-repo',       // Path inside docs/ (can include subdirectories)
   },
 ];
 ```
 
-All fetched docs are placed inside the `docs/` directory (defined by `OUTPUT_BASE_DIR` constant). The `outputFolder` is the subfolder name within `docs/`.
+All fetched docs are placed inside the `docs/` directory (defined by `OUTPUT_BASE_DIR` constant). The `outputPath` is the path within `docs/` and can include subdirectories (e.g., `team/my-repo`).
 
 #### `inputPath` Options
 
@@ -184,7 +184,7 @@ This approach is bandwidth-efficient since you only download the files you actua
 
 - Extension-only filtering — Only filters by .md/.mdx; doesn't exclude specific files (e.g., CHANGELOG.md)
 - No content transformation — Files copied as-is; relative links or image paths may break in Docusaurus context
-- Potential overwrites — If two repos have conflicting outputFolder values, files could overwrite
+- Potential overwrites — If two repos have conflicting outputPath values, files could overwrite
 - Fetched docs are gitignored — These docs are tracked in dedicated repos, so it's redundant to track changes again
 
 ### Security & Error Handling

@@ -15,8 +15,8 @@ const execAsync = promisify(exec);
  * copies .md/.mdx files to the output directory
  */
 export async function fetchRepo(repo: RepoConfig): Promise<void> {
-  const { name, inputPath, outputFolder } = repo;
-  const outputPath = path.join(OUTPUT_BASE_DIR, outputFolder);
+  const { name, inputPath, outputPath } = repo;
+  const fullOutputPath = path.join(OUTPUT_BASE_DIR, outputPath);
 
   console.log(`Fetching ${GITHUB_OWNER}/${name}...`);
 
@@ -49,12 +49,12 @@ export async function fetchRepo(repo: RepoConfig): Promise<void> {
     }
 
     // Ensure output directory exists
-    fs.mkdirSync(outputPath, { recursive: true });
+    fs.mkdirSync(fullOutputPath, { recursive: true });
 
     // Copy .md and .mdx files recursively
-    copyMarkdownFiles(sourceBase, outputPath);
+    copyMarkdownFiles(sourceBase, fullOutputPath);
 
-    console.log(`✓ Completed ${GITHUB_OWNER}/${name} -> ${outputPath}`);
+    console.log(`✓ Completed ${GITHUB_OWNER}/${name} -> ${fullOutputPath}`);
   } catch (error) {
     console.error(`Error fetching ${GITHUB_OWNER}/${name}: ${sanitizeError(error)}`);
   } finally {

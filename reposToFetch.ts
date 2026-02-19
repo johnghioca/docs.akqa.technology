@@ -1,7 +1,7 @@
 export interface RepoConfig {
   name: string;
   inputPath: string;
-  outputFolder: string; // Folder name inside OUTPUT_BASE_DIR
+  outputPath: string; // Path inside OUTPUT_BASE_DIR (can include subdirectories)
 }
 
 export const OUTPUT_BASE_DIR = 'docs';
@@ -10,17 +10,17 @@ export const REPOS_TO_FETCH: RepoConfig[] = [
   {
     name: 'johnghioca.github.io',
     inputPath: '/*', // '/*' for all root-level files, or 'docs' for a specific folder
-    outputFolder: 'johnghiocagithubio',
+    outputPath: 'johnghiocagithubio',
   },
   {
     name: 'columns',
     inputPath: '/*',
-    outputFolder: 'columns',
+    outputPath: 'columns',
   },
   // Add more repos here:
   // {
   //   name: 'my-repo-name',
   //   inputPath: 'docs',
-  //   outputFolder: 'my-repo',
+  //   outputPath: 'my-repo',
   // },
 ];
