@@ -21,6 +21,7 @@ yarn-error.log*
 
 # Env files
 .env*
+!.env.sample
 
 # Ignore fetched docs
 docs/
